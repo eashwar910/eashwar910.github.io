@@ -53,16 +53,22 @@ export default function Lab() {
       ) : (
         <>
           <p className="lead max-w-[52ch]">
-            Three small games, each under two minutes. They are playful demos, not real model output. Your best scores
-            are saved in this browser only.
+            Three small games, each under two minutes. They are playful demos, not real model output. Your
+            best scores are saved in this browser only.
           </p>
           <ul className="pattern-pieces">
             {GAMES.map((g) => (
               <li key={g.id}>
                 <h3>{g.title}</h3>
                 <p className="flex-1">{g.blurb}</p>
-                <p className="tabular-nums">Best: {bests[g.id] === null ? 'none yet' : `${bests[g.id]} ${g.unit}`}</p>
-                <button type="button" className="stitched-button justify-center" onClick={() => setGame(g.id)}>
+                <p className="tabular-nums">
+                  Best: {bests[g.id] === null ? 'none yet' : `${bests[g.id]} ${g.unit}`}
+                </p>
+                <button
+                  type="button"
+                  className="stitched-button justify-center"
+                  onClick={() => setGame(g.id)}
+                >
                   Play
                 </button>
               </li>

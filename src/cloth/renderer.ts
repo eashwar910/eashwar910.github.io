@@ -191,11 +191,18 @@ void main() {
   o = vec4(col * cover, cover + shadow * (1.0 - cover));
 }`;
 
-const rgb = (c: number): [number, number, number] => [((c >> 16) & 255) / 255, ((c >> 8) & 255) / 255, (c & 255) / 255];
+const rgb = (c: number): [number, number, number] => [
+  ((c >> 16) & 255) / 255,
+  ((c >> 8) & 255) / 255,
+  (c & 255) / 255,
+];
 
 export class ClothRenderer {
   private gl: WebGL2RenderingContext;
-  private programs: Record<'ground' | 'patch' | 'thread', { p: WebGLProgram; u: Record<string, WebGLUniformLocation | null> }>;
+  private programs: Record<
+    'ground' | 'patch' | 'thread',
+    { p: WebGLProgram; u: Record<string, WebGLUniformLocation | null> }
+  >;
   private view: View = { x: 0, y: 0, ppu: 1 };
   private dpr = 1;
   /** Direction the light comes from, roughly unit length, y down. */
@@ -208,15 +215,20 @@ export class ClothRenderer {
     this.gl = gl;
     const make = (vs: string, fs: string) => {
       const p = gl.createProgram()!;
-      for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]] as const) {
+      for (const [type, src] of [
+        [gl.VERTEX_SHADER, vs],
+        [gl.FRAGMENT_SHADER, fs],
+      ] as const) {
         const sh = gl.createShader(type)!;
         gl.shaderSource(sh, src);
         gl.compileShader(sh);
-        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh) ?? 'shader failed');
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS))
+          throw new Error(gl.getShaderInfoLog(sh) ?? 'shader failed');
         gl.attachShader(p, sh);
       }
       gl.linkProgram(p);
-      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) ?? 'link failed');
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS))
+        throw new Error(gl.getProgramInfoLog(p) ?? 'link failed');
       const u: Record<string, WebGLUniformLocation | null> = {};
       for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) {
         const { name } = gl.getActiveUniform(p, i)!;
@@ -224,7 +236,11 @@ export class ClothRenderer {
       }
       return { p, u };
     };
-    this.programs = { ground: make(GROUND_VS, GROUND_FS), patch: make(PATCH_VS, PATCH_FS), thread: make(THREAD_VS, THREAD_FS) };
+    this.programs = {
+      ground: make(GROUND_VS, GROUND_FS),
+      patch: make(PATCH_VS, PATCH_FS),
+      thread: make(THREAD_VS, THREAD_FS),
+    };
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   }
@@ -272,7 +288,8 @@ export class ClothRenderer {
   begin(view: View, width: number, height: number, dpr: number) {
     const gl = this.gl;
     const [w, h] = [Math.round(width * dpr), Math.round(height * dpr)];
-    if (this.canvas.width !== w || this.canvas.height !== h) Object.assign(this.canvas, { width: w, height: h });
+    if (this.canvas.width !== w || this.canvas.height !== h)
+      Object.assign(this.canvas, { width: w, height: h });
     this.view = view;
     this.dpr = dpr;
     gl.viewport(0, 0, w, h);

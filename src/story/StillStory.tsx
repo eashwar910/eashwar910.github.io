@@ -13,7 +13,10 @@ export default function StillStory() {
             {i === 0 && <p className="still-name">{profile.name}</p>}
             <Label chapter={c} bare={i === 0} last={i === chapters.length - 1} />
           </div>
-          <Stitched piece={i === 0 ? { map: true } : { scene: c.id }} className={i === 0 ? 'aspect-square' : 'aspect-[5/4]'} />
+          <Stitched
+            piece={i === 0 ? { map: true } : { scene: c.id }}
+            className={i === 0 ? 'aspect-square' : 'aspect-[5/4]'}
+          />
         </article>
       ))}
     </section>

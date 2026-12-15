@@ -8,10 +8,10 @@ import { useGameClock } from './useGameClock';
 const rng = timeRng();
 
 const LOOK: Record<Phase, { cls: string; glyph: string; name: string }> = {
-  wet: { cls: 'bg-blue-700 text-white', glyph: '≈', name: 'too wet' },
-  workable: { cls: 'bg-green-400 text-black ring-2 ring-white', glyph: '✓', name: 'workable' },
-  dry: { cls: 'bg-amber-700 text-white', glyph: '☼', name: 'too dry' },
-  sown: { cls: 'bg-emerald-950 text-white', glyph: '✿', name: 'sown' },
+  wet: { cls: 'bg-indigo text-rice', glyph: '≈', name: 'too wet' },
+  workable: { cls: 'bg-leaf text-ink ring-2 ring-rice', glyph: '✓', name: 'workable' },
+  dry: { cls: 'bg-soil text-rice', glyph: '☼', name: 'too dry' },
+  sown: { cls: 'bg-forest text-rice', glyph: '✿', name: 'sown' },
 };
 
 export default function FallowGame({ onFinish }: { onFinish: (score: number) => void }) {
@@ -70,12 +70,12 @@ export default function FallowGame({ onFinish }: { onFinish: (score: number) => 
   return (
     <div className="space-y-3">
       <div className="grid grid-cols-4 gap-2">
-        <Stat label="TIME" value={`${secs}s`} />
-        <Stat label="SCORE" value={game.score} />
-        <Stat label="CHAIN" value={game.chain} />
-        <Stat label="NEXT x" value={multiplier(game.chain).toFixed(1)} />
+        <Stat label="Time" value={`${secs}s`} />
+        <Stat label="Score" value={game.score} />
+        <Stat label="Chain" value={game.chain} />
+        <Stat label="Next x" value={multiplier(game.chain).toFixed(1)} />
       </div>
-      <div className="relative mx-auto max-w-[460px] overflow-hidden rounded-lg border border-white/20 bg-[#08140f] p-2 [background-image:repeating-radial-gradient(circle_at_50%_50%,transparent_0_28px,rgb(74_222_128/0.12)_28px_29px)]">
+      <div className="relative mx-auto max-w-[460px] overflow-hidden bg-ink p-2">
         <div className="fallow-sweep pointer-events-none absolute inset-0" aria-hidden="true" />
         <div
           ref={grid}
@@ -94,7 +94,7 @@ export default function FallowGame({ onFinish }: { onFinish: (score: number) => 
                 aria-label={`Field ${i + 1}: ${look.name}`}
                 onClick={() => press(i)}
                 onKeyDown={(e) => onKey(e, i)}
-                className={`aspect-square rounded-lg text-xl font-bold transition-colors ${look.cls} ${miss === i ? '!bg-red-600 !text-white' : ''}`}
+                className={`aspect-square text-xl font-bold transition-colors ${look.cls} ${miss === i ? '!bg-madder !text-rice' : ''}`}
               >
                 {look.glyph}
               </button>
@@ -103,9 +103,9 @@ export default function FallowGame({ onFinish }: { onFinish: (score: number) => 
         </div>
       </div>
       {game.done && (
-        <div className="space-y-3 rounded-lg bg-white/10 p-4">
+        <div className="space-y-3">
           <p className="text-2xl font-extrabold">Time. {game.score} points.</p>
-          <p className="text-sm opacity-90">
+          <p>
             {game.sown} fields sown, longest chain {game.bestChain}, {game.misses} misses.
           </p>
           <button type="button" className={btnPrimary} onClick={start}>

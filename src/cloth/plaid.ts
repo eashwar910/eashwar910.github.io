@@ -21,7 +21,7 @@ export function madras(name: string, yarns: Yarn[], threads = 64): Sett {
       const band = 8 + Math.floor(rnd() * 11);
       out.push(...Array<Yarn>(band).fill(main));
       // Pinstripes between the bands, as madras has.
-      for (let k = 1 + Math.floor(rnd() * 3); k--; )
+      for (let k = 1 + Math.floor(rnd() * 3); k--;)
         out.push(...Array<Yarn>(2).fill(rnd() < 0.5 ? Y.rice : Y.ink), ...Array<Yarn>(2).fill(main));
     }
     return out.slice(0, threads);

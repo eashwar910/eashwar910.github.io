@@ -58,7 +58,8 @@ export class Sampler {
       const from = Math.max(at, 0);
       const to = Math.min(at + len * (0.86 + this.rnd() * 0.28), total);
       at = to;
-      if (to - from > width * 0.3) this.stitch(lerp(a, b, from / total), lerp(a, b, to / total), colour, width);
+      if (to - from > width * 0.3)
+        this.stitch(lerp(a, b, from / total), lerp(a, b, to / total), colour, width);
     }
   }
 
@@ -66,7 +67,12 @@ export class Sampler {
   fill(
     shape: Path[],
     colour: Colour,
-    { angle = 0, len = 2.6, width = this.width, gap = 0.86 }: { angle?: number; len?: number; width?: number; gap?: number } = {},
+    {
+      angle = 0,
+      len = 2.6,
+      width = this.width,
+      gap = 0.86,
+    }: { angle?: number; len?: number; width?: number; gap?: number } = {},
   ) {
     const c = Math.cos(angle);
     const s = Math.sin(angle);
@@ -93,7 +99,13 @@ export class Sampler {
     inside: (x: number, y: number) => boolean,
     [x0, y0, x1, y1]: [number, number, number, number],
     colour: Colour,
-    { angle = 0, len = 2.6, width = this.width, gap = 0.86, step = width / 2 }: { angle?: number; len?: number; width?: number; gap?: number; step?: number } = {},
+    {
+      angle = 0,
+      len = 2.6,
+      width = this.width,
+      gap = 0.86,
+      step = width / 2,
+    }: { angle?: number; len?: number; width?: number; gap?: number; step?: number } = {},
   ) {
     const u: Pt = [Math.cos(angle), Math.sin(angle)];
     const v: Pt = [-u[1], u[0]];
@@ -119,15 +131,25 @@ export class Sampler {
   }
 
   /** Running stitch along a line; `gap: 0` makes it a solid back stitch. */
-  run(path: Path, colour: Colour, { len = 2, gap = 1.1, width = this.width }: { len?: number; gap?: number; width?: number } = {}) {
+  run(
+    path: Path,
+    colour: Colour,
+    { len = 2, gap = 1.1, width = this.width }: { len?: number; gap?: number; width?: number } = {},
+  ) {
     const total = length(path);
     const n = Math.max(1, Math.round((total + gap) / (len + gap)));
     const unit = (total + gap) / n;
-    for (let i = 0; i < n; i++) this.stitch(along(path, i * unit), along(path, i * unit + unit - gap), colour, width);
+    for (let i = 0; i < n; i++)
+      this.stitch(along(path, i * unit), along(path, i * unit + unit - gap), colour, width);
   }
 
   /** Satin column: threads laid across a line, leaning by `slant`. Width can change along the way. */
-  satin(path: Path, thick: number | ((t: number) => number), colour: Colour, { width = this.width, slant = 0.5, gap = 0.86 } = {}) {
+  satin(
+    path: Path,
+    thick: number | ((t: number) => number),
+    colour: Colour,
+    { width = this.width, slant = 0.5, gap = 0.86 } = {},
+  ) {
     const total = length(path);
     const n = Math.max(2, Math.round(total / (width * gap)));
     for (let i = 0; i <= n; i++) {
@@ -144,7 +166,16 @@ export class Sampler {
   }
 
   /** Fishbone leaf growing from (x, y) towards `angle`. */
-  leaf(x: number, y: number, len: number, thick: number, angle: number, colour: Colour, shade: Colour = colour, width = this.width) {
+  leaf(
+    x: number,
+    y: number,
+    len: number,
+    thick: number,
+    angle: number,
+    colour: Colour,
+    shade: Colour = colour,
+    width = this.width,
+  ) {
     const u: Pt = [Math.cos(angle), Math.sin(angle)];
     const n: Pt = [-u[1], u[0]];
     const rows = Math.max(3, Math.round(len / (width * 0.8)));
@@ -238,7 +269,13 @@ export function svg(d: string): Path[] {
   }
   return paths;
 }
-const bezier = (p: Pt[], t: number): Pt => (p.length === 1 ? p[0] : bezier(p.slice(1).map((q, i) => lerp(p[i], q, t)), t));
+const bezier = (p: Pt[], t: number): Pt =>
+  p.length === 1
+    ? p[0]
+    : bezier(
+        p.slice(1).map((q, i) => lerp(p[i], q, t)),
+        t,
+      );
 
 /** Move, scale and turn a shape drawn around its own origin. */
 export const place = (shape: Path[], x: number, y: number, scale = 1, turn = 0): Path[] => {

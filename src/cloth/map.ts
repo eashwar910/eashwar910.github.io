@@ -8,7 +8,9 @@ const K = N / (HOOP * 2.06);
 const CELL = 30; // field size in map units
 const CHENNAI = project(80.27, 13.08);
 
-const rings: Path[] = land.map((r) => Array.from({ length: r.length / 2 }, (_, i) => [r[i * 2], r[i * 2 + 1]] as Pt));
+const rings: Path[] = land.map((r) =>
+  Array.from({ length: r.length / 2 }, (_, i) => [r[i * 2], r[i * 2 + 1]] as Pt),
+);
 
 /** 1 where there is land. */
 function landMask() {
@@ -25,7 +27,8 @@ function landMask() {
   g.fill(p, 'evenodd');
   const px = g.getImageData(0, 0, N, N).data;
   return (x: number, y: number) =>
-    x * x + y * y < (HOOP - 5) ** 2 && px[(Math.round(y * K + N / 2) * N + Math.round(x * K + N / 2)) * 4 + 3] > 127;
+    x * x + y * y < (HOOP - 5) ** 2 &&
+    px[(Math.round(y * K + N / 2) * N + Math.round(x * K + N / 2)) * 4 + 3] > 127;
 }
 
 const DRY = [Y.turmeric, Y.ochre, Y.straw, Y.coral, Y.turmeric, Y.petal, Y.straw];
@@ -48,14 +51,68 @@ function palette(lon: number, lat: number): Yarn[] {
 }
 
 const RIVERS: [number, number][][] = [
-  [[78.2, 30.2], [78.1, 28], [80.3, 26.4], [83, 25.3], [86, 25.3], [88, 24.6], [90.3, 23.2]], // Ganga
-  [[82.2, 30.4], [86, 29.3], [91, 29.3], [95, 29.6], [95.3, 28], [92, 26.3], [89.8, 25.4], [89.8, 23.8]], // Brahmaputra
-  [[80.8, 31.8], [75.5, 35], [72.5, 34.5], [71.5, 32], [70.5, 29], [68.4, 26.5], [68, 24.3]], // Indus
-  [[73.8, 19.9], [77, 19], [80, 18.6], [81.7, 16.9]], // Godavari
-  [[75.6, 12.3], [77.6, 11.5], [79, 10.9], [79.8, 11.1]], // Kaveri
-  [[97.5, 27], [96.2, 24], [95, 20.6], [95.2, 17.2]], // Irrawaddy
-  [[99, 27], [100.5, 21], [102.5, 18], [105, 16], [106, 12.5], [106.2, 10]], // Mekong
-  [[100, 27], [104, 28.5], [108, 30], [112, 30], [117, 31], [120.5, 32]], // Yangtze
+  [
+    [78.2, 30.2],
+    [78.1, 28],
+    [80.3, 26.4],
+    [83, 25.3],
+    [86, 25.3],
+    [88, 24.6],
+    [90.3, 23.2],
+  ], // Ganga
+  [
+    [82.2, 30.4],
+    [86, 29.3],
+    [91, 29.3],
+    [95, 29.6],
+    [95.3, 28],
+    [92, 26.3],
+    [89.8, 25.4],
+    [89.8, 23.8],
+  ], // Brahmaputra
+  [
+    [80.8, 31.8],
+    [75.5, 35],
+    [72.5, 34.5],
+    [71.5, 32],
+    [70.5, 29],
+    [68.4, 26.5],
+    [68, 24.3],
+  ], // Indus
+  [
+    [73.8, 19.9],
+    [77, 19],
+    [80, 18.6],
+    [81.7, 16.9],
+  ], // Godavari
+  [
+    [75.6, 12.3],
+    [77.6, 11.5],
+    [79, 10.9],
+    [79.8, 11.1],
+  ], // Kaveri
+  [
+    [97.5, 27],
+    [96.2, 24],
+    [95, 20.6],
+    [95.2, 17.2],
+  ], // Irrawaddy
+  [
+    [99, 27],
+    [100.5, 21],
+    [102.5, 18],
+    [105, 16],
+    [106, 12.5],
+    [106.2, 10],
+  ], // Mekong
+  [
+    [100, 27],
+    [104, 28.5],
+    [108, 30],
+    [112, 30],
+    [117, 31],
+    [120.5, 32],
+  ], // Yangtze
 ];
 
 /** The whole map: fields sewn outwards from Chennai, rivers, then lines of quilting that echo the coast. */
@@ -123,7 +180,8 @@ export function sewMap(): Sampler {
           return out;
         });
         const [a, b] = ends;
-        if (a && b && Math.hypot(a[0] - b[0], a[1] - b[1]) < 12) s.stitch(a, b, off < 20 ? Y.mist : Y.sky, 1.5);
+        if (a && b && Math.hypot(a[0] - b[0], a[1] - b[1]) < 12)
+          s.stitch(a, b, off < 20 ? Y.mist : Y.sky, 1.5);
       }
     }
   return s;
@@ -139,7 +197,10 @@ export function smooth(p: Path, steps = 10): Path {
       out.push(
         [0, 1].map((c) => {
           const [a, b, d, e] = [at(i - 1)[c], at(i)[c], at(i + 1)[c], at(i + 2)[c]];
-          return 0.5 * (2 * b + (d - a) * t + (2 * a - 5 * b + 4 * d - e) * t * t + (3 * b - a - 3 * d + e) * t * t * t);
+          return (
+            0.5 *
+            (2 * b + (d - a) * t + (2 * a - 5 * b + 4 * d - e) * t * t + (3 * b - a - 3 * d + e) * t * t * t)
+          );
         }) as Pt,
       );
     }

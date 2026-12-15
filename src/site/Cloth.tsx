@@ -3,7 +3,19 @@ import { landmarkFor, type Section } from '../content/landmarks';
 import Stitched from './Stitched';
 
 /** A length of cloth: one section of the page, headed by the landmark patch that leads to it. */
-export default function Cloth({ id, title, className = '', style, children }: { id: Section; title: string; className?: string; style?: CSSProperties; children: ReactNode }) {
+export default function Cloth({
+  id,
+  title,
+  className = '',
+  style,
+  children,
+}: {
+  id: Section;
+  title: string;
+  className?: string;
+  style?: CSSProperties;
+  children: ReactNode;
+}) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className={`cloth ${className}`} style={style}>
       <div className="cloth-inner">

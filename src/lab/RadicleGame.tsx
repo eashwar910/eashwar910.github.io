@@ -113,7 +113,7 @@ export default function RadicleGame({ onFinish }: { onFinish: (score: number) =>
           Five seedlings. For each, click the tip of the root and then the seed end to measure it. The closer
           your length is to the true one, the more you score (100 per round).
         </p>
-        <p className="text-sm opacity-80">
+        <p>
           Keyboard: focus the image, move with the arrow keys (Shift for bigger steps), place a point with
           Enter.
         </p>
@@ -128,10 +128,10 @@ export default function RadicleGame({ onFinish }: { onFinish: (score: number) =>
     return (
       <div className="space-y-4">
         <div className="grid grid-cols-2 gap-3">
-          <Stat label="TOTAL" value={`${total} / ${ROUNDS * 100}`} />
-          <Stat label="TIME" value={`${secs} s`} />
+          <Stat label="Total" value={`${total} / ${ROUNDS * 100}`} />
+          <Stat label="Time" value={`${secs} s`} />
         </div>
-        <ol className="list-decimal space-y-1 pl-5 text-sm opacity-90">
+        <ol className="list-decimal space-y-1 pl-5">
           {results.map((r, i) => (
             <li key={i}>
               {r.score} points: you {toMm(r.measured).toFixed(1)} mm, true {toMm(r.truth).toFixed(1)} mm
@@ -153,11 +153,11 @@ export default function RadicleGame({ onFinish }: { onFinish: (score: number) =>
   return (
     <div className="space-y-3">
       <div className="grid grid-cols-3 gap-3">
-        <Stat label="ROUND" value={`${round + 1} / ${ROUNDS}`} />
-        <Stat label="SCORE" value={total} />
-        <Stat label="CLICKS" value={`${Math.min(clicks.length, 2)} / 2`} />
+        <Stat label="Round" value={`${round + 1} / ${ROUNDS}`} />
+        <Stat label="Score" value={total} />
+        <Stat label="Clicks" value={`${Math.min(clicks.length, 2)} / 2`} />
       </div>
-      <p aria-live="polite" className="text-sm">
+      <p aria-live="polite">
         {last
           ? `You measured ${toMm(last.measured).toFixed(1)} mm. True length ${toMm(last.truth).toFixed(1)} mm. ${last.score} points.`
           : clicks.length === 0
@@ -170,7 +170,7 @@ export default function RadicleGame({ onFinish }: { onFinish: (score: number) =>
         tabIndex={0}
         role="application"
         aria-label="Seedling under a simulated microscope. Click the root tip, then the seed end. Arrow keys move a crosshair, Enter places a point."
-        className="mx-auto w-full max-w-[560px] cursor-crosshair touch-none rounded-lg bg-[#0b1d16]"
+        className="mx-auto w-full max-w-[560px] cursor-crosshair touch-none bg-ink"
         onPointerDown={(e) => {
           setKbd(false);
           place(toSvg(e));
@@ -196,8 +196,8 @@ export default function RadicleGame({ onFinish }: { onFinish: (score: number) =>
         <ellipse cx={base.x - 8} cy={base.y - 14} rx="10" ry="6" fill="#e6cf9e" opacity="0.7" />
         {clicks.map((c, i) => (
           <g key={i}>
-            <circle cx={c.x} cy={c.y} r="6" fill="none" stroke="#4ade80" strokeWidth="2" />
-            <circle cx={c.x} cy={c.y} r="1.5" fill="#4ade80" />
+            <circle cx={c.x} cy={c.y} r="6" fill="none" stroke="rgb(var(--leaf))" strokeWidth="2" />
+            <circle cx={c.x} cy={c.y} r="1.5" fill="rgb(var(--leaf))" />
           </g>
         ))}
         {last && (
@@ -207,7 +207,7 @@ export default function RadicleGame({ onFinish }: { onFinish: (score: number) =>
               cy={tip.y}
               r="9"
               fill="none"
-              stroke="#f59e0b"
+              stroke="rgb(var(--turmeric))"
               strokeWidth="2"
               strokeDasharray="3 3"
             />
@@ -216,7 +216,7 @@ export default function RadicleGame({ onFinish }: { onFinish: (score: number) =>
               cy={base.y}
               r="9"
               fill="none"
-              stroke="#f59e0b"
+              stroke="rgb(var(--turmeric))"
               strokeWidth="2"
               strokeDasharray="3 3"
             />

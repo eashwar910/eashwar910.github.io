@@ -104,8 +104,8 @@ export default function FruitGame({ onFinish }: { onFinish: (score: number) => v
     return (
       <div className="space-y-4">
         <div className="grid grid-cols-2 gap-3">
-          <Stat label="YOU" value={`${mine} / ${deck.length}`} />
-          <Stat label="BOT (SIMULATION)" value={`${botFinal} / ${deck.length}`} />
+          <Stat label="You" value={`${mine} / ${deck.length}`} />
+          <Stat label="Bot (simulation)" value={`${botFinal} / ${deck.length}`} />
         </div>
         <p>
           {mine > botFinal
@@ -114,7 +114,7 @@ export default function FruitGame({ onFinish }: { onFinish: (score: number) => v
               ? 'A tie with the bot.'
               : 'The bot won this one.'}
         </p>
-        <p className="text-sm opacity-80">
+        <p>
           The bot's score is scripted at {Math.round(BOT_ACCURACY * 100)}% accuracy for fun. It says nothing
           about how well a real fruit detector performs.
         </p>
@@ -127,15 +127,15 @@ export default function FruitGame({ onFinish }: { onFinish: (score: number) => v
   return (
     <div className="space-y-3">
       <div className="grid grid-cols-3 gap-3">
-        <Stat label="CARD" value={`${idx + 1} / ${deck.length}`} />
-        <Stat label="YOU" value={mine} />
-        <Stat label="BOT (SIM)" value={`${botSoFar} (${botDone}/${deck.length})`} />
+        <Stat label="Card" value={`${idx + 1} / ${deck.length}`} />
+        <Stat label="You" value={mine} />
+        <Stat label="Bot (sim)" value={`${botSoFar} (${botDone}/${deck.length})`} />
       </div>
-      <p aria-live="polite" className="h-5 text-sm">
+      <p aria-live="polite" className="h-7">
         {flash}
       </p>
       <div
-        className="relative mx-auto aspect-square w-full max-w-[240px] cursor-grab touch-pan-y select-none rounded-3xl border border-white/20 bg-white/10 p-4 active:cursor-grabbing"
+        className="relative mx-auto aspect-square w-full max-w-[240px] cursor-grab touch-pan-y select-none fruit-card p-5 active:cursor-grabbing"
         style={{
           transform: `translateX(${dx}px) rotate(${dx / 20}deg)`,
           transition: drag.current === null ? 'transform 0.2s' : 'none',

@@ -21,7 +21,7 @@ function workshop() {
     try {
       shared = new ClothRenderer(document.createElement('canvas'));
     } catch {
-      shared = null; // no WebGL2: the pictures stay blank, the words next to them do not
+      shared = null;
     }
   return shared;
 }
@@ -44,7 +44,7 @@ function make(cloth: ClothRenderer, piece: Piece): Made {
     scene.sew(s);
     patch = { x: 0, y: 0, w: PATCH_W, h: PATCH_H, cloth: cloth.weave(scene.cloth) };
   }
-  const out = { patch, w: patch?.w ?? 2160, h: patch?.h ?? 2160, thread: cloth.upload(s.pack()) };
+  const out = { patch, w: patch?.w ?? 2290, h: patch?.h ?? 2290, thread: cloth.upload(s.pack()) };
   made.set(key, out);
   return out;
 }
@@ -56,11 +56,14 @@ export default function Stitched({ piece, className = '' }: { piece: Piece; clas
   useEffect(() => {
     const el = ref.current!;
     const cloth = workshop();
-    if (!cloth) return;
-    const item = make(cloth, JSON.parse(key) as Piece);
+    if (!cloth) {
+      el.hidden = true; // no WebGL2: the words next to the picture still say everything
+      return;
+    }
+    let item: Made | undefined;
     const draw = (light: [number, number] = [-0.5, -0.65]) => {
       const { clientWidth: w, clientHeight: h } = el;
-      if (!w || !h) return;
+      if (!item || !w || !h) return;
       const dpr = Math.min(devicePixelRatio, 2);
       cloth.light = light;
       cloth.begin({ x: 0, y: 0, ppu: Math.min(w / (item.w + 5), h / (item.h + 5)) }, w, h, dpr);
@@ -78,9 +81,21 @@ export default function Stitched({ piece, className = '' }: { piece: Piece; clas
     const leave = () => draw();
     const watch = new ResizeObserver(() => draw());
     watch.observe(el);
+    // Sewn when it comes within a screen of view, so opening the page stays quick.
+    const near = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        near.disconnect();
+        item = make(cloth, JSON.parse(key) as Piece);
+        draw();
+      },
+      { rootMargin: '100% 0px' },
+    );
+    near.observe(el);
     el.addEventListener('pointermove', move);
     el.addEventListener('pointerleave', leave);
     return () => {
+      near.disconnect();
       watch.disconnect();
       el.removeEventListener('pointermove', move);
       el.removeEventListener('pointerleave', leave);

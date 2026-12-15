@@ -22,7 +22,13 @@ const YARN: Record<string, Yarn> = {
 };
 
 function Bolt({ p }: { p: Project }) {
-  const cloth = useMemo(() => clothImage(madras(p.id, [...p.tags.map((t) => YARN[t] ?? Y.husk), ...(p.tags.length < 2 ? [Y.husk] : [])])), [p]);
+  const cloth = useMemo(
+    () =>
+      clothImage(
+        madras(p.id, [...p.tags.map((t) => YARN[t] ?? Y.husk), ...(p.tags.length < 2 ? [Y.husk] : [])]),
+      ),
+    [p],
+  );
   const links = p.links?.filter((l) => l.href) ?? [];
   return (
     <details className="bolt">
@@ -43,7 +49,9 @@ function Bolt({ p }: { p: Project }) {
           )}
         </div>
         <div className="bolt-side">
-          {(p.context || p.year) && <p className="font-bold">{[p.context, p.year].filter(Boolean).join(', ')}</p>}
+          {(p.context || p.year) && (
+            <p className="font-bold">{[p.context, p.year].filter(Boolean).join(', ')}</p>
+          )}
           {p.award && <p className="font-bold text-madder">Award: {p.award}</p>}
           {p.dataset && <p>Data: {p.dataset}</p>}
           {p.stack && <Stitches items={p.stack} label="Stack" />}
@@ -69,7 +77,13 @@ export default function Projects() {
     <Cloth id="projects" title="Things I've built" className="bg-rice">
       <div role="group" aria-label="Filter by tag" className="spools">
         {[null, ...tags].map((t) => (
-          <button key={t ?? 'all'} type="button" aria-pressed={tag === t} onClick={() => setTag(t)} style={{ color: t ? css(YARN[t] ?? Y.husk) : css(Y.ink) }}>
+          <button
+            key={t ?? 'all'}
+            type="button"
+            aria-pressed={tag === t}
+            onClick={() => setTag(t)}
+            style={{ color: t ? css(YARN[t] ?? Y.husk) : css(Y.ink) }}
+          >
             <i aria-hidden="true" />
             <span>{t ?? 'All'}</span>
           </button>

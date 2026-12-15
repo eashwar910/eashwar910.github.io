@@ -19,5 +19,8 @@ export function unproject(x: number, y: number): [number, number] {
   const X = x / HOOP;
   const Yy = -y / HOOP;
   const z = Math.sqrt(Math.max(0, 1 - X * X - Yy * Yy));
-  return [LON0 + Math.atan2(X, z * c0 - Yy * s0) / rad, Math.asin(Math.min(1, Math.max(-1, Yy * c0 + z * s0))) / rad];
+  return [
+    LON0 + Math.atan2(X, z * c0 - Yy * s0) / rad,
+    Math.asin(Math.min(1, Math.max(-1, Yy * c0 + z * s0))) / rad,
+  ];
 }

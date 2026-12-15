@@ -5,7 +5,8 @@ import App from './App.tsx';
 import './index.css';
 
 // Links shared before v4 look like #/projects or #/all/projects. The sections are plain anchors now.
-if (location.hash.startsWith('#/')) history.replaceState(null, '', location.hash.replace(/^#\/(all\/?)?/, '#'));
+if (location.hash.startsWith('#/'))
+  history.replaceState(null, '', location.hash.replace(/^#\/(all\/?)?/, '#'));
 
 const root = createRoot(document.getElementById('root')!);
 flushSync(() =>

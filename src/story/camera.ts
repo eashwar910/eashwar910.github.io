@@ -10,13 +10,15 @@ const REST = 0.2;
 /** Extra rest at the last chapter before the page moves on. */
 export const TAIL = 0.45;
 
-export const isPortrait = (w: number, h: number) => w < 820 || w < h;
+/** Caption under the patch instead of beside it. Same rule as the story media query in index.css. */
+export const isPortrait = (w: number, h: number) => w <= h || (w < 820 && h > 480);
 
 /** The whole hoop, with room for the name: on the left on wide screens, above on tall ones. */
 export function orbitView(w: number, h: number): View {
   if (isPortrait(w, h)) {
-    const ppu = Math.min(w * 1.04, h * 0.56) / 2100;
-    return { x: 0, y: -(0.535 * h - h / 2) / ppu, ppu };
+    // .opening in index.css starts under the hoop: keep the two in step.
+    const ppu = Math.min(w * 1.04, h * 0.45) / 2100;
+    return { x: 0, y: (0.05 * h) / ppu, ppu };
   }
   const ppu = Math.min(h * 0.93, w * 0.6) / 2180;
   return { x: -(0.68 * w - w / 2) / ppu, y: -(0.52 * h - h / 2) / ppu, ppu };
@@ -33,7 +35,8 @@ export function patchView(i: number, w: number, h: number): View {
   return { x: x - (0.965 * w - (PATCH_W * ppu) / 2 - w / 2) / ppu, y, ppu };
 }
 
-export const viewOf = (chapter: number, w: number, h: number) => (chapter === 0 ? orbitView(w, h) : patchView(chapter - 1, w, h));
+export const viewOf = (chapter: number, w: number, h: number) =>
+  chapter === 0 ? orbitView(w, h) : patchView(chapter - 1, w, h);
 
 /** Smooth and efficient zooming and panning (van Wijk and Nuij 2003): pull back, cross, come down again. */
 export function fly(a: View, b: View, t: number, rho = 1.25): View {
@@ -84,7 +87,8 @@ export const route: Path[] = scenes.map((s, i) => {
     return [0, 1].map((a) => (1 - t) ** 2 * from[a] + 2 * t * (1 - t) * mid[a] + t * t * to[a]) as Pt;
   });
   // Trim what runs under the two patches.
-  const clear = ([x, y]: Pt, [cx, cy]: Pt) => Math.abs(x - cx) > PATCH_W / 2 + 1 || Math.abs(y - cy) > PATCH_H / 2 + 1;
+  const clear = ([x, y]: Pt, [cx, cy]: Pt) =>
+    Math.abs(x - cx) > PATCH_W / 2 + 1 || Math.abs(y - cy) > PATCH_H / 2 + 1;
   return curve.filter((p) => clear(p, to) && (i === 0 || clear(p, from)));
 });
 

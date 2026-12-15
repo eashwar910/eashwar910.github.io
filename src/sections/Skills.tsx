@@ -24,7 +24,14 @@ export default function Skills() {
               <h3>{g.group}</h3>
               <ul>
                 {g.items.map((item, i) => (
-                  <li key={item} style={{ '--yarn': `color-mix(in oklch, ${css(b)} ${Math.round(((i + 0.5) / g.items.length) * 100)}%, ${css(a)})` } as CSSProperties}>
+                  <li
+                    key={item}
+                    style={
+                      {
+                        '--yarn': `color-mix(in oklch, ${css(b)} ${Math.round(((i + 0.5) / g.items.length) * 100)}%, ${css(a)})`,
+                      } as CSSProperties
+                    }
+                  >
                     <i aria-hidden="true" />
                     {item}
                   </li>
@@ -40,12 +47,26 @@ export default function Skills() {
           {awards.map((a) => (
             <li key={a}>
               <svg viewBox="-50 -50 100 130" aria-hidden="true">
-                <path d="M-20 22 L-30 76 L-14 66 L-2 78 L4 24 Z M20 22 L30 76 L14 66 L2 78 L-4 24 Z" fill="rgb(var(--wine))" />
+                <path
+                  d="M-20 22 L-30 76 L-14 66 L-2 78 L4 24 Z M20 22 L30 76 L14 66 L2 78 L-4 24 Z"
+                  fill="rgb(var(--wine))"
+                />
                 {Array.from({ length: 24 }, (_, i) => (
-                  <path key={i} d="M0 0 L-6.4 -44 L0 -47 L6.4 -44 Z" transform={`rotate(${i * 15})`} fill={`rgb(var(--${i % 2 ? 'madder' : 'coral'}))`} />
+                  <path
+                    key={i}
+                    d="M0 0 L-6.4 -44 L0 -47 L6.4 -44 Z"
+                    transform={`rotate(${i * 15})`}
+                    fill={`rgb(var(--${i % 2 ? 'madder' : 'coral'}))`}
+                  />
                 ))}
                 <circle r="27" fill="rgb(var(--rice))" />
-                <circle r="22" fill="none" stroke="rgb(var(--madder))" strokeWidth="2.4" strokeDasharray="5 3.6" />
+                <circle
+                  r="22"
+                  fill="none"
+                  stroke="rgb(var(--madder))"
+                  strokeWidth="2.4"
+                  strokeDasharray="5 3.6"
+                />
               </svg>
               <p>{a}</p>
             </li>
