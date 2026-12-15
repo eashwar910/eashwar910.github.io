@@ -21,7 +21,11 @@ const subscribe = (cb: () => void) => {
 
 /** One long cloth: the story first, then the portfolio. Everything is an ordinary anchor on this page. */
 export default function App() {
-  const reduced = useSyncExternalStore(subscribe, () => window.matchMedia(query).matches);
+  const reduced = useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(query).matches,
+    () => true,
+  );
   const [failed, setFailed] = useState(false);
   const onFail = useCallback(() => setFailed(true), []);
   return (

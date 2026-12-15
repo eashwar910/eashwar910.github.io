@@ -61,3 +61,13 @@
 - **Reduced motion and no WebGL** land in Show all over the static backdrop. The static story is kept as the first-visit stand-in for the descent, and its link now opens `#/all`.
 - **Removed:** the dock, the frosted `.glass` style, the 90 s heading drift and the 10 to 30 fps drift loop. Lab, About and Projects went single-column to fit the 560 px panel.
 - **Not done / not measured:** no phone frame-rate numbers, no naive-user test of the hint, no real-pointer click test while the globe is spinning (clicks were checked through the DOM, hover-hold was checked by reasoning only).
+
+## v4: the embroidered map (replaces the globe, the descent and the hub)
+- **Why cloth.** "From up here, a farm is just a colour" is the first line of the story. Crop rows from above look like stitches, a segmentation mask is a cross-stitch chart, and Chennai's old name is also the name of a cloth. The content did not change; only what carries it.
+- **One page, ordinary anchors.** The hub, its router and the "Show all" mode are gone, so there is one copy of every section. `main.tsx` rewrites the old `#/` links.
+- **Own renderer, no 3D library.** Each stitch is one instanced quad, shaded as a twisted two-ply thread. Draw order is sewing order, so "sewing" a patch is only a higher instance count. Cesium, motion and the old fonts were removed; the only added package is the Anek Latin font.
+- **The camera** follows van Wijk and Nuij's zoom-and-pan path, driven by scroll through a critically damped spring. Nothing is drawn while nothing moves.
+- **The map is made up in one way only:** the colours of the land are a decorative climate-like pattern, not data. The coastlines are Natural Earth.
+- **The final-year project stays mostly unsown:** bare cloth and dashed outlines, because it has no results yet.
+- **Reduced motion or no WebGL2** shows `StillStory`: the same patches (or only the words) as a page to read.
+- **Measured** in headless Chrome on one Mac: 60 fps through the whole story at 1440x900 (2x) and at 390x844 (3x, CPU slowed 4 times). Text paints at about 0.1 s; sewing the map then blocks for about 0.5 s (1.9 s with the slowed CPU). Not measured on a real phone.
