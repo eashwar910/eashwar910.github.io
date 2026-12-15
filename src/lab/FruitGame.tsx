@@ -149,10 +149,10 @@ export default function FruitGame({ onFinish }: { onFinish: (score: number) => v
       </div>
       <div className="flex justify-center gap-3">
         <button type="button" className={btn} onClick={() => answer(true)}>
-          ← Rotten
+          Rotten
         </button>
         <button type="button" className={btn} onClick={() => answer(false)}>
-          Ripe →
+          Ripe
         </button>
       </div>
     </div>

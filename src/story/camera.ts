@@ -66,8 +66,8 @@ export function cameraAt(c: number, w: number, h: number): View {
   return fly(viewOf(from, w, h), viewOf(from + 1, w, h), t);
 }
 
-/** How much of chapter i's patch is sewn at story position c: starts on approach, finishes while you read. */
-export const sewnAt = (i: number, c: number) => Math.min(Math.max((c - i + 0.5) / 0.58, 0), 1);
+/** How much of chapter i's patch is sewn at story position c: starts on approach, done by the time the scroll reaches the chapter itself. */
+export const sewnAt = (i: number, c: number) => Math.min(Math.max((c - i + 0.5) / 0.48, 0), 1);
 
 /** The thread between patches: out of one edge, into the next, with a little slack. */
 export const route: Path[] = scenes.map((s, i) => {

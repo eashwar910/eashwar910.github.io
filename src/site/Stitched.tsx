@@ -1,14 +1,17 @@
 import { useEffect, useRef } from 'react';
 import { BADGE, badges, rim } from '../cloth/badges';
+import { sewMap } from '../cloth/map';
 import { ClothRenderer, type Patch, type Thread } from '../cloth/renderer';
 import { hem, PATCH_H, PATCH_W, scenes } from '../cloth/scenes';
 import { Sampler } from '../cloth/stitch';
+import { Y } from '../cloth/yarn';
 import type { Section } from '../content/landmarks';
 
-/** A landmark patch by section, or a story patch by its chapter id. */
-export type Piece = { badge: Section } | { scene: string };
+/** A landmark patch by section, a story patch by its chapter id, or the whole map in its hoop. */
+export type Piece = { badge: Section } | { scene: string } | { map: true };
 
-type Made = { patch: Patch; thread: Thread };
+/** `patch` is null for the map, which brings its own cloth and hoop. */
+type Made = { patch: Patch | null; w: number; h: number; thread: Thread };
 let shared: ClothRenderer | null | undefined;
 const made = new Map<string, Made>();
 
@@ -27,9 +30,10 @@ function make(cloth: ClothRenderer, piece: Piece): Made {
   const key = JSON.stringify(piece);
   const found = made.get(key);
   if (found) return found;
-  const s = new Sampler(0.42, 4);
-  let patch: Patch;
-  if ('badge' in piece) {
+  let s = new Sampler(0.42, 4);
+  let patch: Patch | null = null;
+  if ('map' in piece) s = sewMap();
+  else if ('badge' in piece) {
     const b = badges[piece.badge];
     b.sew(s);
     rim(s, b.rim);
@@ -40,7 +44,7 @@ function make(cloth: ClothRenderer, piece: Piece): Made {
     scene.sew(s);
     patch = { x: 0, y: 0, w: PATCH_W, h: PATCH_H, cloth: cloth.weave(scene.cloth) };
   }
-  const out = { patch, thread: cloth.upload(s.pack()) };
+  const out = { patch, w: patch?.w ?? 2160, h: patch?.h ?? 2160, thread: cloth.upload(s.pack()) };
   made.set(key, out);
   return out;
 }
@@ -59,8 +63,9 @@ export default function Stitched({ piece, className = '' }: { piece: Piece; clas
       if (!w || !h) return;
       const dpr = Math.min(devicePixelRatio, 2);
       cloth.light = light;
-      cloth.begin({ x: 0, y: 0, ppu: Math.min(w / (item.patch.w + 5), h / (item.patch.h + 5)) }, w, h, dpr);
-      cloth.patch(item.patch);
+      cloth.begin({ x: 0, y: 0, ppu: Math.min(w / (item.w + 5), h / (item.h + 5)) }, w, h, dpr);
+      if (item.patch) cloth.patch(item.patch);
+      else cloth.ground(Y.turmeric, Y.indigo);
       cloth.thread(item.thread);
       el.width = cloth.canvas.width;
       el.height = cloth.canvas.height;

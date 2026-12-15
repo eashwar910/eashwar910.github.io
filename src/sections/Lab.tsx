@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import FallowGame from '../../lab/FallowGame';
-import FruitGame from '../../lab/FruitGame';
-import RadicleGame from '../../lab/RadicleGame';
-import { getBest, saveBest, type GameId } from '../../lab/storage';
-import { btn } from '../../lab/styles';
-import Panel from '../Panel';
+import FallowGame from '../lab/FallowGame';
+import FruitGame from '../lab/FruitGame';
+import RadicleGame from '../lab/RadicleGame';
+import { getBest, saveBest, type GameId } from '../lab/storage';
+import { btn } from '../lab/styles';
+import Cloth from '../site/Cloth';
 
 const GAMES: { id: GameId; title: string; blurb: string; unit: string }[] = [
   {
@@ -27,7 +27,7 @@ const GAMES: { id: GameId; title: string; blurb: string; unit: string }[] = [
   },
 ];
 
-// Lazy-loaded as one chunk (see Hub): the games only download when the Lab opens.
+/** A cutting mat with three pattern pieces on it. */
 export default function Lab() {
   const [game, setGame] = useState<GameId | null>(null);
   const [bests, setBests] = useState<Record<GameId, number | null>>(() => ({
@@ -39,31 +39,30 @@ export default function Lab() {
   const active = GAMES.find((g) => g.id === game);
 
   return (
-    <Panel kicker="Lab" title={active ? active.title : 'The Lab'}>
+    <Cloth id="lab" title="The Lab" className="mat bg-forest text-rice">
       {active ? (
-        <>
-          <button type="button" className={`${btn} mb-4`} onClick={() => setGame(null)}>
-            ← Back to the Lab
+        <div className="mx-auto max-w-2xl">
+          <button type="button" className={`${btn} mb-6`} onClick={() => setGame(null)}>
+            Back to the Lab
           </button>
+          <h3 className="mb-6 text-4xl font-extrabold leading-none">{active.title}</h3>
           {game === 'radicle' && <RadicleGame onFinish={finish('radicle')} />}
           {game === 'fruit' && <FruitGame onFinish={finish('fruit')} />}
           {game === 'fallow' && <FallowGame onFinish={finish('fallow')} />}
-        </>
+        </div>
       ) : (
         <>
-          <p className="mb-5 opacity-90">
-            Three small games, each under two minutes. They are playful demos, not real model output. Your
-            best scores are saved in this browser only.
+          <p className="lead max-w-[52ch]">
+            Three small games, each under two minutes. They are playful demos, not real model output. Your best scores
+            are saved in this browser only.
           </p>
-          <ul className="grid gap-4">
+          <ul className="pattern-pieces">
             {GAMES.map((g) => (
-              <li key={g.id} className="flex flex-col rounded-lg border border-white/15 bg-white/[0.03] p-5">
-                <h2 className="font-hub text-xl leading-snug">{g.title}</h2>
-                <p className="mt-2 flex-1 text-sm opacity-90">{g.blurb}</p>
-                <p className="mt-3 tabular-nums text-xs tracking-wider opacity-70">
-                  BEST {bests[g.id] === null ? 'none yet' : `${bests[g.id]} ${g.unit}`}
-                </p>
-                <button type="button" className={`${btn} mt-3 justify-center`} onClick={() => setGame(g.id)}>
+              <li key={g.id}>
+                <h3>{g.title}</h3>
+                <p className="flex-1">{g.blurb}</p>
+                <p className="tabular-nums">Best: {bests[g.id] === null ? 'none yet' : `${bests[g.id]} ${g.unit}`}</p>
+                <button type="button" className="stitched-button justify-center" onClick={() => setGame(g.id)}>
                   Play
                 </button>
               </li>
@@ -71,6 +70,6 @@ export default function Lab() {
           </ul>
         </>
       )}
-    </Panel>
+    </Cloth>
   );
 }

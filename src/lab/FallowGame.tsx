@@ -94,7 +94,7 @@ export default function FallowGame({ onFinish }: { onFinish: (score: number) => 
                 aria-label={`Field ${i + 1}: ${look.name}`}
                 onClick={() => press(i)}
                 onKeyDown={(e) => onKey(e, i)}
-                className={`aspect-square rounded-lg text-xl font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${look.cls} ${miss === i ? '!bg-red-600 !text-white' : ''}`}
+                className={`aspect-square rounded-lg text-xl font-bold transition-colors ${look.cls} ${miss === i ? '!bg-red-600 !text-white' : ''}`}
               >
                 {look.glyph}
               </button>
@@ -104,7 +104,7 @@ export default function FallowGame({ onFinish }: { onFinish: (score: number) => 
       </div>
       {game.done && (
         <div className="space-y-3 rounded-lg bg-white/10 p-4">
-          <p className="font-hub text-2xl">Time. {game.score} points.</p>
+          <p className="text-2xl font-extrabold">Time. {game.score} points.</p>
           <p className="text-sm opacity-90">
             {game.sown} fields sown, longest chain {game.bestChain}, {game.misses} misses.
           </p>

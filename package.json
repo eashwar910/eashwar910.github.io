@@ -10,8 +10,6 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "deploy": "gh-pages -d dist",
-    "predev": "node scripts/copy-cesium.mjs",
-    "prebuild": "node scripts/copy-cesium.mjs",
     "test": "vitest run",
     "format": "prettier --write src",
     "predeploy": "npm run build"

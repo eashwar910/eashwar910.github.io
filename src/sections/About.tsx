@@ -1,39 +1,41 @@
-import { profile } from '../../content/profile';
-import Panel, { Chip } from '../Panel';
+import { clothImage } from '../cloth/plaid';
+import { scenes } from '../cloth/scenes';
+import { profile } from '../content/profile';
+import Cloth from '../site/Cloth';
 
+const home = scenes.find((s) => s.id === 'home')!.cloth;
+
+/** The maker's label, sewn onto the same Madras check the story ends on. */
 export default function About() {
   return (
-    <Panel kicker="About" title={profile.name}>
-      <div className="grid gap-6">
-        <div>
-          <p className="opacity-80">{profile.tagline}</p>
-          <p className="mt-1 text-sm opacity-70">{profile.role}</p>
-          <p className="mt-4 text-lg leading-relaxed">{profile.intro}</p>
-          {profile.bio.map((b) => (
-            <p key={b} className="mt-4 text-lg leading-relaxed">
-              {b}
-            </p>
-          ))}
-          <p className="mt-5 opacity-90">{profile.availability}</p>
-          <h2 className="mt-6 text-sm font-semibold uppercase tracking-wider opacity-70">Languages</h2>
-          <ul className="mt-2 flex flex-wrap gap-2">
+    <Cloth id="about" title="About me" className="about" style={{ backgroundImage: clothImage(home, 4) }}>
+      <div className="maker">
+        <p className="maker-name">{profile.name}</p>
+        <p className="text-balance font-bold">{profile.tagline}</p>
+        <p>{profile.role}</p>
+        <p className="lead mt-6">{profile.intro}</p>
+        {profile.bio.map((b) => (
+          <p key={b} className="lead">
+            {b}
+          </p>
+        ))}
+        <p className="mt-6 font-bold">{profile.availability}</p>
+        <dl>
+          <div>
+            <dt>Languages</dt>
             {profile.languages.map((l) => (
-              <li key={l}>
-                <Chip>{l}</Chip>
-              </li>
+              <dd key={l}>{l}</dd>
             ))}
-          </ul>
-          <h2 className="mt-6 text-sm font-semibold uppercase tracking-wider opacity-70">Interests</h2>
-          <ul className="mt-2 flex flex-wrap gap-2">
+          </div>
+          <div>
+            <dt>Interests</dt>
             {profile.interests.map((l) => (
-              <li key={l}>
-                <Chip>{l}</Chip>
-              </li>
+              <dd key={l}>{l}</dd>
             ))}
-          </ul>
-        </div>
+          </div>
+        </dl>
+        <p className="maker-origin">{profile.location}</p>
       </div>
-      <p className="mt-6 text-sm opacity-70">{profile.location}</p>
-    </Panel>
+    </Cloth>
   );
 }

@@ -25,7 +25,7 @@ export const badges: Record<Section, Badge> = {
   // Marina Beach, Chennai
   timeline: {
     cloth: plain(Y.turmeric),
-    rim: Y.indigo,
+    rim: Y.sky,
     sew(s) {
       round(s, (_, y) => y < -1, (_, y) => [Y.coral, Y.coral, Y.turmeric, Y.straw][Math.min(3, Math.max(0, Math.floor((y + 21 + s.rnd() * 3) / 5.5)))]);
       s.fill([ellipse(5, -1, 7.5, 7.5, Math.PI, Math.PI * 2)], Y.madder, { len: Infinity });
