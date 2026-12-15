@@ -1,4 +1,4 @@
-import type { Section } from '../hub/route';
+export type Section = 'timeline' | 'rice-fallow' | 'projects' | 'about' | 'skills' | 'contact' | 'lab';
 
 export interface Landmark {
   section: Section;

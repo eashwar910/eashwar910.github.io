@@ -1,346 +1,186 @@
-@import '@fontsource-variable/fraunces';
-@import '@fontsource-variable/dm-sans';
-@import '@fontsource-variable/newsreader/wght-italic.css';
-@import '@fontsource-variable/newsreader/wght.css';
+@import '@fontsource-variable/anek-latin/wdth.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Same dyes as src/cloth/yarn.ts. Nothing on the page uses a colour that is not one of these. */
 :root {
-  /* Overwritten from altitude by Descent (see scroll/looks.ts). Defaults = space palette. */
-  --scrim: rgb(6 12 32 / 0.55);
-  --accent: rgb(74 222 128);
+  --rice: 245 247 241;
+  --husk: 213 220 203;
+  --turmeric: 244 178 35;
+  --straw: 249 216 114;
+  --madder: 201 54 44;
+  --wine: 140 29 51;
+  --coral: 238 108 72;
+  --lotus: 236 143 172;
+  --indigo: 36 54 127;
+  --ink: 20 29 77;
+  --sky: 111 151 220;
+  --mist: 183 207 242;
+  --paddy: 47 134 80;
+  --leaf: 124 185 72;
+  --forest: 27 85 64;
+  --soil: 124 74 44;
+  /* Plain weave, laid over any flat colour. */
+  --weave: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.05) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 3px);
 }
 
-/* html only: a body background would paint over the -z-10 globe */
 html {
-  background: #000;
+  background: rgb(var(--turmeric));
+  scroll-behavior: smooth;
+  overflow-x: clip;
 }
 body {
-  font-family: 'DM Sans Variable', system-ui, sans-serif;
+  font-family: 'Anek Latin Variable', system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: rgb(var(--ink));
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
 }
-
-/* Captions: scrim fades in, lines rise in one after another (--d is the per-line delay). */
-.caption {
-  background: var(--scrim);
-  backdrop-filter: blur(6px);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-.caption-line {
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 0.3s ease,
-    transform 0.3s ease;
-}
-.caption[data-active='true'] {
-  opacity: 1;
-  transition-duration: 0.6s;
-}
-.caption[data-active='true'] .caption-line {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 0.8s ease var(--d),
-    transform 0.8s ease var(--d);
-}
-.caption[data-active='true'] .caption-line.opacity-90 {
-  opacity: 0.9;
-}
-
-/* Descent: no box, just text over the globe. A soft corner gradient + shadow keeps it readable over bright city tiles. */
-.descent-captions::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 75% 65% at 0% 100%, rgb(0 0 0 / 0.55), transparent 70%),
-    radial-gradient(ellipse 75% 65% at 0% 100%, var(--scrim), transparent 70%);
-}
-.descent-captions .caption {
-  background: none;
-  backdrop-filter: none;
-  padding: 0;
-  text-shadow: 0 1px 3px rgb(0 0 0 / 0.8), 0 0 24px rgb(0 0 0 / 0.5);
-}
-.dive-btn {
-  text-shadow: 0 2px 12px rgb(0 0 0 / 0.7);
-  animation: dive-glow 2.8s ease-in-out infinite;
-}
-/* Thin accent rule under the words: grows on hover. */
-.dive-line {
-  display: block;
-  height: 1px;
-  margin: 10px auto 0;
-  width: 40%;
-  background: var(--accent);
-  transition: width 0.4s ease;
-}
-.dive-btn:hover .dive-line,
-.dive-btn:focus-visible .dive-line {
-  width: 100%;
-}
-@keyframes dive-glow {
-  0%, 100% { text-shadow: 0 2px 12px rgb(0 0 0 / 0.7); }
-  50% { text-shadow: 0 2px 12px rgb(0 0 0 / 0.7), 0 0 28px color-mix(in srgb, var(--accent) 60%, transparent); }
-}
-
-/* Static story (reduced motion / no WebGL): original artwork, no imagery. */
-.static-bg {
-  background:
-    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.03) 0 1px, transparent 1px 48px),
-    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.03) 0 1px, transparent 1px 48px),
-    linear-gradient(to bottom, #050a1e, #12301f 55%, #3a2f1b);
-  background-attachment: fixed;
-}
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-    animation: none !important;
-  }
-}
-
-/* Cesium: the canvas never takes input; keep attribution readable but small. */
-.globe,
-.globe .cesium-widget,
-.globe canvas {
-  pointer-events: none;
-}
-.globe .cesium-widget-credits {
-  pointer-events: auto;
-  font-size: 9px;
-  opacity: 0.45; /* dimmed but still visible: ion terms and imagery licenses require the credit */
-  transition: opacity 0.2s;
-}
-.globe .cesium-widget-credits:hover {
-  opacity: 1;
-}
-.globe .cesium-credit-logoContainer img {
-  height: 12px;
-  width: auto;
-}
-
-/* Odisha radar overlay (decorative). */
-.radar-ring,
-.radar-sweep,
-.radar-dot {
-  position: absolute;
-  border-radius: 9999px;
-  transform: translate(-50%, -50%);
-}
-.radar-ring {
-  width: 220px;
-  height: 220px;
-  border: 1.5px solid var(--accent);
-  animation: radar-ping 3s ease-out infinite;
-}
-.radar-sweep {
-  width: 220px;
-  height: 220px;
-  background: conic-gradient(from 0deg, transparent 0 70%, rgb(255 255 255 / 0.28) 100%);
-  mask-image: radial-gradient(circle, #000 0 69%, transparent 70%);
-  animation: radar-spin 4s linear infinite;
-}
-.radar-dot {
-  width: 12px;
-  height: 12px;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px rgb(255 255 255 / 0.5);
-}
-.radar-label {
-  position: absolute;
-  left: 14px;
-  top: -8px;
-  font:
-    600 13px/1 'DM Sans Variable',
-    sans-serif;
-  color: #fff;
-  text-shadow: 0 1px 4px #000;
-}
-@keyframes radar-ping {
-  from {
-    transform: translate(-50%, -50%) scale(0.1);
-    opacity: 0.9;
-  }
-  to {
-    transform: translate(-50%, -50%) scale(1);
-    opacity: 0;
-  }
-}
-@keyframes radar-spin {
-  to {
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
-}
-
-/* Fallow Finder: slow radar sweep over the field grid (decorative). */
-.fallow-sweep {
-  background: conic-gradient(from 0deg, transparent 0 85%, rgb(74 222 128 / 0.18) 100%);
-  animation: fallow-spin 6s linear infinite;
-}
-@keyframes fallow-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* ---------- Hub (docs/HUB_REDESIGN.md): neutral dark UI, one ice-blue accent ---------- */
-.hub {
-  --accent: #9bd7ff; /* overrides the altitude-driven accent from the descent */
-  color: #f4f1ea;
-  font-family: 'DM Sans Variable', system-ui, sans-serif;
-}
-.font-hub {
-  font-family: 'Newsreader Variable', Georgia, serif;
-}
-/* In explore mode the globe takes drags, wheel and pinch. */
-.globe-live,
-.globe-live .cesium-widget,
-.globe-live canvas {
-  pointer-events: auto;
-}
-.globe-live canvas {
-  cursor: grab;
-  touch-action: none;
-}
-.globe-live canvas:active {
-  cursor: grabbing;
-}
-
-/* While the camera pulls back from the descent, only the header shows; the rest fades in once it settles. */
-.intro-ui {
-  transition: opacity 1.2s ease;
-}
-.hub[data-intro='true'] .intro-ui,
-.hub[data-intro='true'] .marker {
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* Marker: a ring and a dot. The button is 44px for touch; the label shows on hover, focus or near the centre. */
-.marker {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 44px;
-  height: 44px;
-  pointer-events: auto;
-  will-change: transform;
-  background: none;
-  border: 0;
-  cursor: pointer;
-  color: #fff;
-  transition: opacity 0.8s ease;
-}
-.marker[data-hidden='true'] {
-  opacity: 0;
-  pointer-events: none;
-}
-.marker-ring,
-.marker-dot {
-  position: absolute;
-  border-radius: 9999px;
-}
-.marker-dot {
-  inset: 17px;
-  background: var(--accent);
-  box-shadow: 0 0 0 2px rgb(0 0 0 / 0.45);
-  animation: marker-bob 3.2s ease-in-out infinite;
-}
-.marker-ring {
-  inset: 5px;
-  border: 1px solid var(--accent);
-  animation: marker-pulse 2.8s ease-out infinite;
-}
-.marker[data-found='true'] .marker-ring {
-  background: rgb(155 215 255 / 0.22);
-}
-.marker:focus-visible {
-  outline: none;
-}
-.marker:focus-visible .marker-ring {
-  outline: 2px solid #fff;
+:focus-visible {
+  outline: 3px solid rgb(var(--ink));
   outline-offset: 3px;
 }
-.marker-label {
+
+/* ---------- Story ---------- */
+.opening,
+.woven {
   position: absolute;
-  left: 46px;
-  top: 8px;
-  white-space: nowrap;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-shadow:
-    0 1px 6px #000,
-    0 0 14px #000;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
+  pointer-events: auto;
 }
-.marker-label small {
-  display: block;
-  margin-top: 3px;
-  font-family: 'Newsreader Variable', Georgia, serif;
-  font-size: 14px;
-  font-style: italic;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--accent);
+.opening {
+  left: 7.5%;
+  top: calc(15vh + 24vw);
+  width: 29%;
 }
-.marker[data-flip='true'] .marker-label {
-  left: auto;
-  right: 46px;
-  text-align: right;
-}
-.marker:hover .marker-label,
-.marker:focus-visible .marker-label,
-.marker[data-near='true'] .marker-label {
-  opacity: 1;
-}
-@keyframes marker-bob {
-  50% {
-    transform: translateY(-3px);
-  }
-}
-@keyframes marker-pulse {
-  from {
-    transform: scale(0.7);
-    opacity: 1;
-  }
-  to {
-    transform: scale(1.5);
-    opacity: 0;
-  }
+.opening .woven-lead {
+  font-size: clamp(1.75rem, 2.7vw, 2.9rem);
 }
 
-/* Landmark panel: an editorial page sliding over the globe. Left column on desktop, bottom sheet on phones. */
-.hub-panel {
-  position: fixed;
-  z-index: 15;
-  overflow-y: auto;
-  background: #0a0a0a;
-  padding: 1.25rem 1.25rem 2.5rem;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  max-height: 64vh;
-  border-top: 1px solid rgb(255 255 255 / 0.16);
-  border-radius: 14px 14px 0 0;
+/* A woven garment label: ends folded under and tacked down. */
+.woven {
+  left: 5.5%;
+  top: 50%;
+  width: min(31%, 470px);
+  translate: 0 -50%;
+  padding: 1.6rem 2.1rem 1.7rem;
+  background: var(--weave), linear-gradient(90deg, rgb(0 0 0 / 0.16), transparent 12px calc(100% - 12px), rgb(0 0 0 / 0.16)), rgb(var(--rice));
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.25), 0 10px 22px rgb(10 14 40 / 0.4);
 }
-@media (min-width: 768px) {
-  .hub-panel {
-    top: 0;
-    right: auto;
-    width: 560px;
-    max-height: none;
-    padding: 5.5rem 2.75rem 3rem;
-    border-top: 0;
-    border-right: 1px solid rgb(255 255 255 / 0.16);
-    border-radius: 0;
+.woven::before,
+.woven::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  width: 4px;
+  background: repeating-linear-gradient(180deg, rgb(var(--madder)) 0 11px, transparent 11px 18px);
+  border-radius: 2px;
+}
+.woven::before {
+  left: 9px;
+}
+.woven::after {
+  right: 9px;
+}
+.woven-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: rgb(var(--madder));
+}
+.woven-lead {
+  font-weight: 700;
+  font-size: clamp(1.45rem, 2.05vw, 2.15rem);
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.woven-title + .woven-lead {
+  margin-top: 0.2rem;
+}
+.woven-line {
+  margin-top: 0.75rem;
+  font-size: clamp(1.05rem, 1.25vw, 1.2rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.stitched-button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  padding: 0 1.3rem;
+  background: var(--weave), rgb(var(--madder));
+  color: rgb(var(--rice));
+  font-weight: 700;
+  outline: 2px dashed rgb(var(--rice));
+  outline-offset: -6px;
+  transition: background-color 0.2s;
+}
+.stitched-button:hover {
+  background-color: rgb(var(--wine));
+}
+.stitched-button:focus-visible {
+  outline: 3px solid rgb(var(--ink));
+  outline-offset: 3px;
+}
+
+.needle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: -8px 0 0 -150px;
+  transform-origin: 150px 8px;
+  filter: drop-shadow(3px 7px 3px rgb(0 0 0 / 0.45));
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+.pin-tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  transition: opacity 0.4s;
+}
+.pin-tag > span {
+  position: absolute;
+  translate: -50% -50%;
+  white-space: nowrap;
+  padding: 0.1rem 0.6rem;
+  background: var(--weave), rgb(var(--rice));
+  box-shadow: 0 2px 5px rgb(0 0 0 / 0.35);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 819px), (orientation: portrait) {
+  .opening {
+    left: 6%;
+    right: 6%;
+    width: auto;
+    top: auto;
+    bottom: 9vh;
+  }
+  .opening .woven-lead {
+    font-size: 1.7rem;
+  }
+  .woven {
+    left: 4%;
+    right: 4%;
+    width: auto;
+    max-width: 560px;
+    top: calc(96px + min(74.4vw, 42vh));
+    translate: none;
+    padding: 1.1rem 1.6rem 1.2rem;
+  }
+  .opening .woven-line,
+  .woven-line {
+    margin-top: 0.4rem;
+    font-size: 1.02rem;
   }
 }
